@@ -21,7 +21,7 @@ public class ValidacaoPetComAdocaoEmAndamento implements ValidacaoSolicitacaoAdo
     public void validar(SolicitacaoAdocaoDto dto) {
 
         boolean petTemAdocaoEmAndamento = adocaoRepository.existisByPetIdAndStatus(dto.idPet(), StatusAdocao.AGUARDANDO_AVALIACAO);
-        
+
         if (petTemAdocaoEmAndamento){
             throw new ValidacaoException("Pet já está aguardando avaliação para ser adotado!");
         }
